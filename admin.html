@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>IMMOFIX – Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/pages/admin.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-row">
+      <a class="brand" href="/landing" aria-label="Zur Landingpage">
+        <span class="brand-badge">I</span>
+        <span class="brand-text">
+          <span class="brand-title">IMMOFIX</span>
+          <span class="brand-sub">Admin</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Admin Navigation">
+        <button class="tab-btn is-active" data-tab="leads" type="button">Leads</button>
+        <button class="tab-btn" data-tab="profiles" type="button">Profile</button>
+        <button class="tab-btn" data-tab="brokers" type="button">Makler</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-chip" id="userChip">
+          <span class="user-dot"></span>
+          <span class="user-email" id="userEmail">—</span>
+        </div>
+        <button class="btn btn-outline" id="btnLogout" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- LEADS -->
+    <section class="panel is-active" id="tab-leads">
+      <div class="panel-head">
+        <div>
+          <h1 class="h1">Leads / Immobilienakten</h1>
+          <p class="muted">Alle erstellten Akten, Freigabe-Status und Zuweisung an Makler.</p>
+        </div>
+
+        <div class="head-right">
+          <div class="pill">
+            <span class="muted small">Leads</span>
+            <span class="count" id="leadsCount">0</span>
+          </div>
+          <input class="search" id="leadSearch" placeholder="Suchen: Titel, Adresse, Owner UID…" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="h2">Liste</h2>
+            <p class="muted small">Klick auf einen Lead öffnet Details rechts.</p>
+          </div>
+          <div class="list" id="leadList">
+            <div class="empty muted" id="leadListEmpty">Noch keine Leads.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="h2">Details & Aktionen</h2>
+            <p class="muted small">Zuweisung an verifizierte Makler (nur Admin).</p>
+          </div>
+
+          <div class="detail" id="leadDetailEmpty">
+            <div class="muted">Wähle links einen Lead aus.</div>
+          </div>
+
+          <div class="detail is-hidden" id="leadDetail">
+            <div class="kv">
+              <div class="kv-row">
+                <div class="kv-k">Lead-ID</div>
+                <div class="kv-v" id="dLeadId">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Owner UID</div>
+                <div class="kv-v mono" id="dOwnerUid">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Titel</div>
+                <div class="kv-v" id="dTitle">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Adresse</div>
+                <div class="kv-v" id="dAddress">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Freigabe</div>
+                <div class="kv-v" id="dShared">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Assigned Broker</div>
+                <div class="kv-v" id="dAssigned">—</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <div class="field">
+                <label class="label" for="assignBroker">Makler auswählen</label>
+                <select class="input" id="assignBroker">
+                  <option value="">— keinen —</option>
+                </select>
+                <div class="hint">Nur <strong>verified</strong>-Makler werden angezeigt.</div>
+              </div>
+
+              <div class="row">
+                <button class="btn btn-outline" id="btnUnassign" type="button">Zuweisung entfernen</button>
+                <button class="btn btn-primary" id="btnAssign" type="button">Zuweisen</button>
+              </div>
+
+              <div class="status" id="leadStatusBox" aria-live="polite">
+                <span class="status-dot" id="leadStatusDot"></span>
+                <span id="leadStatusText">Bereit.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILES -->
+    <section class="panel" id="tab-profiles">
+      <div class="panel-head">
+        <div>
+          <h1 class="h1">Profile</h1>
+          <p class="muted">Alle Nutzerprofile (Kunde/Makler/Admin).</p>
+        </div>
+
+        <div class="head-right">
+          <div class="pill">
+            <span class="muted small">Profile</span>
+            <span class="count" id="profilesCount">0</span>
+          </div>
+          <input class="search" id="profileSearch" placeholder="Suchen: E-Mail, UID, Rolle…" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="h2">Liste</h2>
+          <p class="muted small">Live-Ansicht aus <code>profiles</code>.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>UID</th>
+                <th>E-Mail</th>
+                <th>Rolle</th>
+                <th>Onboarded</th>
+                <th>BrokerStatus</th>
+              </tr>
+            </thead>
+            <tbody id="profilesTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty muted" id="profilesEmpty">Noch keine Profile.</div>
+      </div>
+    </section>
+
+    <!-- BROKERS -->
+    <section class="panel" id="tab-brokers">
+      <div class="panel-head">
+        <div>
+          <h1 class="h1">Makler-Verifizierung</h1>
+          <p class="muted">Makler prüfen und als <code>verified</code> freischalten.</p>
+        </div>
+
+        <div class="head-right">
+          <div class="pill">
+            <span class="muted small">Makler</span>
+            <span class="count" id="brokersCount">0</span>
+          </div>
+          <input class="search" id="brokerSearch" placeholder="Suchen: E-Mail, UID, Status…" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="h2">Makler</h2>
+          <p class="muted small">Buttons setzen <code>brokerStatus</code>.</p>
+        </div>
+
+        <div class="list" id="brokerList">
+          <div class="empty muted" id="brokerEmpty">Noch keine Makler.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/pages/admin.js"></script>
+</body>
+</html>

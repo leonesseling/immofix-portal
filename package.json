@@ -1,0 +1,16 @@
+{
+  "name": "immofix-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "18"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo \"no build step\""
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}

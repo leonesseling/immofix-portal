@@ -1,0 +1,170 @@
+/* assets/css/pages/kunde-leads.css */
+
+.lead-card{
+  border: 1px solid rgba(148,163,184,.20);
+  border-radius: 18px;
+  background: #fff;
+  padding: 14px;
+  box-shadow: 0 12px 26px rgba(15,23,42,.06);
+}
+
+.lead-card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap: 12px;
+}
+
+.lead-title{
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.lead-sub{
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: .92rem;
+}
+
+.lead-badges{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.badge{
+  border: 1px solid rgba(148,163,184,.25);
+  border-radius: 999px;
+  padding: .28rem .55rem;
+  font-size: .8rem;
+  font-weight: 900;
+  background: rgba(147,197,253,.18);
+  color:#0F172A;
+}
+.badge.gray{
+  background:#F3F4F6;
+}
+.badge.green{
+  background: rgba(16,185,129,.14);
+}
+
+.score-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.scorebar{
+  flex:1;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148,163,184,.25);
+  overflow:hidden;
+}
+.scorebar > div{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width .2s ease;
+}
+
+.lead-todos{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.lead-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 10px;
+  flex-wrap:wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(148,163,184,.35);
+}
+
+.switch{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.switch input{
+  appearance:none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(148,163,184,.30);
+  position:relative;
+  outline:none;
+  cursor:pointer;
+  transition: .15s ease;
+}
+.switch input::after{
+  content:"";
+  position:absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background:#fff;
+  transition: .15s ease;
+  box-shadow: 0 6px 14px rgba(15,23,42,.18);
+}
+.switch input:checked{
+  background: rgba(16,185,129,.55);
+}
+.switch input:checked::after{
+  left: 23px;
+}
+/* Empty Create Card */
+.new-lead-empty{
+  min-height: 260px;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  gap: 12px;
+  padding: 28px 16px;
+}
+
+.plus-card{
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(147,197,253,.55), rgba(16,185,129,.20));
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.plus-card:hover{
+  transform: translateY(-2px);
+}
+
+.plus-card .plus{
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0F172A;
+}
+
+.plus-label{
+  font-weight: 700;
+  color: var(--text);
+}
+

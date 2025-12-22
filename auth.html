@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>IMMOFIX – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/pages/auth.css">
+</head>
+
+<body>
+  <header class="auth-header">
+    <div class="container auth-nav">
+      <a class="auth-brand" href="/landing" aria-label="Zur Landingpage">
+        <span class="auth-logo">I</span>
+        <span class="auth-brandtext">
+          <span class="auth-title">IMMOFIX</span>
+          <span class="auth-sub">Sicheres Portal</span>
+        </span>
+      </a>
+
+      <div class="auth-nav-actions">
+        <a class="btn btn-outline" href="/landing">Zur Übersicht</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-main">
+    <section class="auth-shell">
+      <div class="auth-left">
+        <div class="auth-kicker">Portal</div>
+        <h1 class="auth-h1">Anmelden oder registrieren.</h1>
+        <p class="muted">
+          Verwalte deine Immobilienakten, prüfe Adressen, lade Dokumente hoch und steuere die Freigabe
+          zur Maklervermittlung – du behältst jederzeit die Kontrolle.
+        </p>
+
+        <div class="auth-benefits">
+          <div class="benefit"><span class="dot"></span> TLS & sichere Logins</div>
+          <div class="benefit"><span class="dot"></span> Strukturierte Akten in Firestore</div>
+          <div class="benefit"><span class="dot"></span> Dokumente in Storage</div>
+        </div>
+      </div>
+
+      <div class="auth-card card">
+        <div class="tabs" role="tablist" aria-label="Authentifizierung">
+          <button class="tab is-active" data-mode="login" type="button" role="tab">Anmelden</button>
+          <button class="tab" data-mode="register" type="button" role="tab">Registrieren</button>
+        </div>
+
+        <div class="card-head">
+          <div class="h2" id="authTitle">Willkommen zurück.</div>
+          <div class="muted small" id="authSub">Melde dich mit E-Mail und Passwort an.</div>
+        </div>
+
+        <form id="authForm" class="form" autocomplete="off">
+          <div class="field">
+            <label class="label" for="email">E-Mail-Adresse</label>
+            <input class="input" id="email" type="email" placeholder="deine.email@beispiel.de" required />
+          </div>
+
+          <div class="field">
+            <label class="label" for="password">Passwort</label>
+            <input class="input" id="password" type="password" placeholder="••••••••" required />
+            <div class="hint" id="pwHint">Mindestens 8 Zeichen empfohlen.</div>
+          </div>
+
+          <!-- REGISTER-ONLY -->
+          <div class="field is-hidden" id="confirmWrap">
+            <label class="label" for="passwordConfirm">Passwort wiederholen</label>
+            <input class="input" id="passwordConfirm" type="password" placeholder="••••••••" />
+            <div class="hint" id="pwConfirmHint">Bitte identisch zum Passwort.</div>
+          </div>
+
+          <div class="field is-hidden" id="roleWrap">
+            <label class="label" for="role">Rolle</label>
+            <select class="input" id="role">
+              <option value="kunde" selected>Kunde (Eigentümer)</option>
+              <option value="makler">Makler (mit Nachweis)</option>
+            </select>
+            <div class="hint">
+              Makler werden zunächst als <strong>pending</strong> geführt (Verifizierung später durch Admin).
+            </div>
+          </div>
+
+          <div class="row" id="extrasRow">
+            <label class="checkbox">
+              <input type="checkbox" id="rememberMe" />
+              <span>Angemeldet bleiben</span>
+            </label>
+
+            <button class="link" id="btnForgot" type="button">Passwort vergessen?</button>
+          </div>
+
+          <button class="btn btn-primary full" id="authButton" type="submit">Einloggen</button>
+
+          <div class="status" id="statusBox" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Bitte einloggen oder registrieren.</span>
+          </div>
+
+          <div class="auth-meta">
+            <span class="lock">🔒</span>
+            <span>Deine Daten werden verschlüsselt übertragen.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/pages/auth.js"></script>
+</body>
+</html>

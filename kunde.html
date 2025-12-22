@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IMMOFIX – Kundenportal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/pages/kunde.css" />
+  <link rel="stylesheet" href="/assets/css/pages/kunde-wizard.css" />
+  <link rel="stylesheet" href="/assets/css/pages/kunde-leads.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-row">
+      <a class="brand" href="/landing">
+        <span class="brand-badge">I</span>
+        <span class="brand-text">
+          <span class="brand-title">IMMOFIX</span>
+          <span class="brand-sub">Kundenportal</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Hauptnavigation">
+        <button class="tab-btn is-active" data-tab="immobilien" type="button">Immobilien</button>
+        <button class="tab-btn" data-tab="messenger" type="button">Messenger</button>
+        <button class="tab-btn" data-tab="profil" type="button">Profil</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-chip" id="userChip" title="Angemeldeter Nutzer">
+          <span class="user-dot"></span>
+          <span class="user-email" id="userEmail">—</span>
+        </div>
+        <button class="btn btn-outline" id="btnLogout" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- IMMOBILIEN -->
+    <section class="panel is-active" id="tab-immobilien" aria-labelledby="immobilien">
+      <div class="panel-head">
+        <div>
+          <h1 class="h1">Immobilienakten</h1>
+          <p class="muted">Lege eine neue Akte an, prüfe die Adresse und verwalte deine Leads.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+
+<!-- Neue Akte -->
+<div class="card" id="newLeadCard">
+  <div class="new-lead-empty">
+    <button class="plus-card" id="btnOpenWizard" type="button" aria-label="Akte anlegen">
+      <span class="plus">+</span>
+    </button>
+    <div class="plus-label">Akte anlegen</div>
+  </div>
+</div>
+
+
+        <!-- Deine Akten -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="h2">Deine Akten</h2>
+            <p class="muted small">Toggle: Freigabe für Maklervermittlung (du behältst Kontrolle).</p>
+          </div>
+
+          <div class="list" id="leadList">
+            <div class="empty muted" id="leadListEmpty">Noch keine Akten vorhanden.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSENGER -->
+    <section class="panel" id="tab-messenger" aria-labelledby="messenger">
+      <div class="panel-head">
+        <div>
+          <h1 class="h1">Messenger</h1>
+          <p class="muted">Hier landen später Chats pro Akte (z. B. mit Admin / Makler).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="h2">Nachrichten (MVP-Placeholder)</h2>
+          <p class="muted small">Wird im nächsten Schritt an Firestore-Unterkollektion <code>/leads/{leadId}/messages</code> angebunden.</p>
+        </div>
+
+        <div class="muted">
+          Für jetzt: Auswahl einer Akte + Nachrichtenliste + Senden wird später verdrahtet.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section class="panel" id="tab-profil" aria-labelledby="profil">
+      <div class="panel-head">
+        <div>
+          <h1 class="h1">Profil</h1>
+          <p class="muted">Deine Kontodaten und Status.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="h2">Account</h2>
+          </div>
+          <div class="kv">
+            <div class="kv-row">
+              <div class="kv-k">E-Mail</div>
+              <div class="kv-v" id="profileEmail">—</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-k">Rolle</div>
+              <div class="kv-v" id="profileRole">—</div>
+            </div>
+            <div class="kv-row">
+              <div class="kv-k">Onboarding</div>
+              <div class="kv-v" id="profileOnboarded">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="h2">Nächste Schritte</h2>
+            <p class="muted small">Was wir als nächstes ausbauen.</p>
+          </div>
+          <ul class="bullets">
+            <li>Immobilien-Formular erweitern (Dokument-Upload, Pflichtfelder, Status/Score).</li>
+            <li>Messenger pro Akte (Admin ↔ Kunde, später Makler).</li>
+            <li>Freigabe-Flow: Admin teilt Lead an verifizierte Makler.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/pages/kunde.js"></script>
+  <link rel="stylesheet" href="/assets/css/pages/kunde-wizard.css" />
+<script type="module" src="/assets/js/pages/kunde-wizard.js"></script>
+<div class="wz-backdrop" id="wzBackdrop" aria-hidden="true">
+  <div class="wz-modal" role="dialog" aria-modal="true" aria-label="Akte erstellen">
+    <div class="wz-header">
+      <div>
+        <div class="wz-title">Akte erstellen</div>
+        <div class="wz-sub">Maklerfertige Akte in 3 Schritten</div>
+      </div>
+      <button class="wz-close" id="wzClose" type="button">✕</button>
+    </div>
+
+    <div class="wz-body">
+      <!-- LEFT -->
+      <div class="wz-left">
+        <div class="wz-progress">
+          <div class="wz-steptext" id="wzStepText">Schritt 1 von 3</div>
+          <div style="flex:1">
+            <div class="wz-bar"><div class="wz-barfill" id="wzBarFill"></div></div>
+          </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div id="wzStep1">
+          <div class="wz-grid">
+            <div class="wz-row">
+              <div class="wz-label">Objektart</div>
+              <select class="wz-select" id="fObjectType">
+                <option value="">Bitte wählen…</option>
+                <option>Eigentumswohnung</option>
+                <option>EFH/DHH</option>
+                <option>MFH</option>
+                <option>Gewerbe</option>
+                <option>Grundstück</option>
+                <option>Sonstige</option>
+              </select>
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Nutzung</div>
+              <select class="wz-select" id="fUse">
+                <option value="">Bitte wählen…</option>
+                <option>selbst genutzt</option>
+                <option>vermietet</option>
+                <option>leer</option>
+                <option>teilweise</option>
+              </select>
+            </div>
+
+            <div class="wz-row" style="grid-column: 1 / -1;">
+              <div class="wz-label">Adresse</div>
+              <div class="wz-grid" style="grid-template-columns: 1.25fr .45fr .7fr;">
+                <input class="wz-input" id="fStreet" placeholder="Straße + Hausnummer" />
+                <input class="wz-input" id="fZip" placeholder="PLZ" />
+                <input class="wz-input" id="fCity" placeholder="Ort" />
+              </div>
+              <div class="wz-small">Wird beim finalen Speichern via Google validiert (PLZ/Ort Check).</div>
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Wohnfläche (m²)</div>
+              <input class="wz-input" id="fLivingArea" type="number" min="0" step="0.1" />
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Grundstück (m²) optional</div>
+              <input class="wz-input" id="fPlotArea" type="number" min="0" step="0.1" />
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Zimmer</div>
+              <input class="wz-input" id="fRooms" type="number" min="0" step="0.5" />
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Baujahr</div>
+              <input class="wz-input" id="fYear" type="number" min="1600" step="1" />
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Zustand</div>
+              <select class="wz-select" id="fCondition">
+                <option value="">Bitte wählen…</option>
+                <option>sehr gut</option>
+                <option>gut</option>
+                <option>renovierungsbedürftig</option>
+                <option>sanierungsbedürftig</option>
+              </select>
+            </div>
+
+           <div class="wz-row">
+  <div class="wz-label">Heizungsart</div>
+  <select class="wz-select" id="fHeatingType">
+    <option value="">Bitte wählen…</option>
+    <option value="öl">Öl</option>
+    <option value="gas">Gas</option>
+    <option value="pellet">Pellet</option>
+    <option value="wärmepumpe">Wärmepumpe</option>
+    <option value="sonstige">Sonstige</option>
+  </select>
+</div>
+
+<div class="wz-row">
+  <div class="wz-label">Wärmeübertrager</div>
+  <select class="wz-select" id="fEnergySource">
+    <option value="">Bitte wählen…</option>
+    <option value="fußbodenheizung">Fußbodenheizung</option>
+    <option value="heizkörper">Heizkörper</option>
+    <option value="deckenheizung">Deckenheizung</option>
+    <option value="wandheizung">Wandheizung</option>
+    <option value="warmluft">Warmluft / Luft</option>
+    <option value="sonstige">Sonstige</option>
+  </select>
+</div>
+
+            <div class="wz-row">
+              <div class="wz-label">Energiequelle</div>
+              <select class="wz-select" id="fEnergySource">
+                <option value="">Bitte wählen…</option>
+                <option>gas</option>
+                <option>öl</option>
+                <option>strom</option>
+                <option>fernwärme</option>
+                <option>pellets</option>
+                <option>sonstige</option>
+              </select>
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Fahrstuhl</div>
+              <select class="wz-select" id="fElevator">
+                <option value="">Bitte wählen…</option>
+                <option>ja</option>
+                <option>nein</option>
+                <option>teilweise</option>
+              </select>
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Stellplätze (Anzahl)</div>
+              <input class="wz-input" id="fParkingCount" type="number" min="0" step="1" value="0" />
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Balkone (Anzahl)</div>
+              <input class="wz-input" id="fBalconyCount" type="number" min="0" step="1" value="0" />
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Terrassen (Anzahl)</div>
+              <input class="wz-input" id="fTerraceCount" type="number" min="0" step="1" value="0" />
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Garten</div>
+              <select class="wz-select" id="fGarden">
+                <option value="none">kein</option>
+                <option value="private">privat</option>
+                <option value="shared">gemeinschaft</option>
+              </select>
+            </div>
+
+            <div class="wz-row">
+              <div class="wz-label">Keller</div>
+              <select class="wz-select" id="fBasement">
+                <option value="">Bitte wählen…</option>
+                <option>kein</option>
+                <option>eigener Keller</option>
+                <option>gemeinschaft</option>
+                <option>Abstellraum</option>
+              </select>
+            </div>
+
+            <div class="wz-row" style="grid-column: 1 / -1;">
+              <div class="wz-label">Zimmeraufteilung (Anzahl)</div>
+              <div class="wz-grid" style="grid-template-columns: repeat(5, minmax(0,1fr));">
+                <input class="wz-input" id="fRoomsLiving" type="number" min="0" step="1" placeholder="Wohnen" />
+                <input class="wz-input" id="fRoomsSleeping" type="number" min="0" step="1" placeholder="Schlafen" />
+                <input class="wz-input" id="fRoomsKitchen" type="number" min="0" step="1" placeholder="Küche" />
+                <input class="wz-input" id="fRoomsBath" type="number" min="0" step="1" placeholder="Bad" />
+                <input class="wz-input" id="fRoomsGuestWc" type="number" min="0" step="1" placeholder="Gäste-WC" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="wzStep2" style="display:none;">
+          <div class="wz-row">
+            <div class="wz-label">Energieausweis Typ</div>
+            <select class="wz-select" id="fEnergyDocType">
+              <option value="">Bitte wählen…</option>
+              <option value="verbrauch">Verbrauchsausweis</option>
+              <option value="bedarf">Bedarfsausweis</option>
+              <option value="later">liegt vor (Details später)</option>
+              <option value="none">nicht vorhanden</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="wz-inline" style="justify-content:space-between;">
+              <div style="font-weight:900;">Fotos</div>
+              <button class="wz-plus" id="btnAddPhotoSlot" type="button">＋ weiteres Foto</button>
+            </div>
+            <div id="wzPhotoSlots" class="wz-grid" style="margin-top:10px;"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="wz-inline" style="justify-content:space-between;">
+              <div style="font-weight:900;">Energie</div>
+              <button class="wz-plus" id="btnAddEnergySlot" type="button">＋ weitere Datei</button>
+            </div>
+            <div id="wzEnergySlots" class="wz-grid" style="margin-top:10px;"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="wz-inline" style="justify-content:space-between;">
+              <div style="font-weight:900;">Dokumente & Grundrisse</div>
+              <button class="wz-plus" id="btnAddDocSlot" type="button">＋ weiteres Dokument</button>
+            </div>
+            <div id="wzDocSlots" class="wz-grid" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="wzStep3" style="display:none;">
+          <div class="wz-row">
+            <div class="wz-label">Warum verkaufen?</div>
+            <div class="wz-chiprow">
+              <button class="wz-chip" type="button" data-reason="umzug">Umzug</button>
+              <button class="wz-chip" type="button" data-reason="familie">Familie/Veränderung</button>
+              <button class="wz-chip" type="button" data-reason="erbschaft">Erbschaft</button>
+              <button class="wz-chip" type="button" data-reason="umschichtung">Kapitalanlage/Umschichtung</button>
+              <button class="wz-chip" type="button" data-reason="marktwert">erstmal nur Marktwert</button>
+            </div>
+          </div>
+
+          <div class="wz-row" style="margin-top:12px;">
+            <div class="wz-label">Zeithorizont</div>
+            <div class="wz-chiprow">
+              <button class="wz-chip" type="button" data-horizon="asap">so schnell wie möglich</button>
+              <button class="wz-chip" type="button" data-horizon="6-12">6–12 Monate</button>
+              <button class="wz-chip" type="button" data-horizon="open">offen/unsicher</button>
+            </div>
+          </div>
+
+          <div class="wz-grid" style="margin-top:12px;">
+            <div class="wz-row">
+              <div class="wz-label">Eigentumssituation</div>
+              <textarea class="wz-textarea" id="fOwnershipText" placeholder="z.B. alleiniger Eigentümer, Erbengemeinschaft…"></textarea>
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Vermietungssituation</div>
+              <textarea class="wz-textarea" id="fTenancyText" placeholder="z.B. vermietet seit…, Kündigungsfristen…"></textarea>
+            </div>
+          </div>
+
+          <div class="wz-grid" style="margin-top:12px;">
+            <div class="wz-row">
+              <div class="wz-label">Telefonnummer</div>
+              <input class="wz-input" id="fPhone" placeholder="+49 …" />
+              <div class="wz-small">Plausibilitätsprüfung beim Speichern.</div>
+            </div>
+            <div class="wz-row">
+              <div class="wz-label">Bevorzugter Kontaktweg</div>
+              <select class="wz-select" id="fPrefContact">
+                <option value="portal">Portal/Messenger</option>
+                <option value="phone">Telefon</option>
+                <option value="email">E-Mail</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="wz-actions">
+          <button class="btn btn-outline" id="wzBack" type="button">Zurück</button>
+          <div class="wz-inline">
+            <button class="btn btn-outline" id="wzNext" type="button">Weiter</button>
+            <button class="btn btn-primary" id="wzSave" type="button" style="display:none;">Speichern</button>
+          </div>
+        </div>
+
+        <div class="wz-alert" id="wzAlert" aria-live="polite"></div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="wz-right">
+        <div class="wz-scorebox">
+          <div class="wz-scorehead">
+            <div style="font-weight:900;">Lead-Score</div>
+            <div class="wz-score" id="wzScore">0%</div>
+          </div>
+          <div class="wz-small">To-dos für eine maklerfertige Akte:</div>
+          <ul class="wz-todos" id="wzTodos"></ul>
+        </div>
+
+        <div class="wz-small">
+          Hinweis: Freigabe für Makler erfolgt später über den Toggle in der Immobilien-Karte (Status „inseriert“).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Wizard muss vor kunde.js geladen werden, damit window.ImmofixWizard existiert -->
+<script type="module" src="/assets/js/pages/kunde-wizard.js"></script>
+<script type="module" src="/assets/js/pages/kunde.js"></script>
+</body>
+</html>

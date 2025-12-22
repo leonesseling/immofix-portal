@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>IMMOFIX – Onboarding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/pages/onboarding.css">
+</head>
+
+<body>
+  <header class="ob-header">
+    <div class="container ob-nav">
+      <a class="ob-brand" href="/landing" aria-label="Zur Landingpage">
+        <span class="ob-logo">I</span>
+        <span class="ob-brandtext">
+          <span class="ob-title">IMMOFIX</span>
+          <span class="ob-sub">Onboarding</span>
+        </span>
+      </a>
+
+      <div class="ob-actions">
+        <div class="user-chip" id="userChip">
+          <span class="user-dot"></span>
+          <span class="user-email" id="userEmail">—</span>
+        </div>
+        <button class="btn btn-outline" id="btnLogout" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container ob-main">
+    <section class="ob-shell card">
+      <div class="ob-head">
+        <div>
+          <div class="kicker">Kurz erklärt</div>
+          <h1 class="h1">So nutzt du IMMOFIX in 60 Sekunden.</h1>
+          <p class="muted">
+            Du wirst Schritt für Schritt durchgeführt. Danach landest du direkt in deinem Portal.
+          </p>
+        </div>
+
+        <div class="progress">
+          <div class="progress-label">
+            <span class="muted small">Fortschritt</span>
+            <span class="small" id="progressText">1 / 4</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ob-body">
+        <!-- LEFT: Steps list -->
+        <aside class="steps">
+          <button class="step is-active" data-step="0" type="button">
+            <span class="n">1</span>
+            <span class="t">
+              <span class="tt">Akte anlegen</span>
+              <span class="td">Adresse prüfen & Basisdaten erfassen</span>
+            </span>
+          </button>
+
+          <button class="step" data-step="1" type="button">
+            <span class="n">2</span>
+            <span class="t">
+              <span class="tt">Dokumente & Medien</span>
+              <span class="td">Uploads sauber einer Akte zuordnen</span>
+            </span>
+          </button>
+
+          <button class="step" data-step="2" type="button">
+            <span class="n">3</span>
+            <span class="t">
+              <span class="tt">Freigabe steuern</span>
+              <span class="td">Maklervermittlung per Toggle aktivieren</span>
+            </span>
+          </button>
+
+          <button class="step" data-step="3" type="button">
+            <span class="n">4</span>
+            <span class="t">
+              <span class="tt">Messenger & Status</span>
+              <span class="td">Kommunikation + Fortschritt je Akte</span>
+            </span>
+          </button>
+        </aside>
+
+        <!-- RIGHT: Step content -->
+        <section class="content" aria-live="polite">
+          <div class="slide is-active" data-slide="0">
+            <div class="slide-title">1) Akte anlegen</div>
+            <p class="muted">
+              Du erstellst eine neue Immobilienakte. Die Adresse wird über eine Verifizierung geprüft,
+              damit keine falschen Akten entstehen.
+            </p>
+
+            <div class="demo">
+              <div class="demo-row">
+                <div class="demo-k">Adresse</div>
+                <div class="demo-v">Musterstraße 12, 12345 Musterstadt</div>
+              </div>
+              <div class="demo-row">
+                <div class="demo-k">Prüfung</div>
+                <div class="demo-v ok">Verifiziert ✅</div>
+              </div>
+              <div class="demo-row">
+                <div class="demo-k">Ergebnis</div>
+                <div class="demo-v">Akte kann gespeichert werden</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" data-slide="1">
+            <div class="slide-title">2) Dokumente & Medien</div>
+            <p class="muted">
+              Du lädst Grundrisse, Energieausweis, Fotos und PDFs hoch. Alles wird automatisch deiner Akte
+              zugeordnet – kein Anhänge-Chaos.
+            </p>
+
+            <div class="chips">
+              <span class="chip">📄 Energieausweis</span>
+              <span class="chip">🧾 Grundbuchauszug</span>
+              <span class="chip">🗺️ Grundriss</span>
+              <span class="chip">📷 Fotos</span>
+            </div>
+
+            <div class="note">
+              <span class="note-dot"></span>
+              Tipp: Je vollständiger die Akte, desto höher der Lead-Score.
+            </div>
+          </div>
+
+          <div class="slide" data-slide="2">
+            <div class="slide-title">3) Freigabe steuern</div>
+            <p class="muted">
+              Du entscheidest: Nur speichern (privat) oder zur Maklervermittlung freigeben.
+              Die Freigabe kannst du jederzeit wieder deaktivieren.
+            </p>
+
+            <div class="toggle-demo">
+              <div class="toggle-label">Maklervermittlung</div>
+              <div class="toggle-pill" aria-hidden="true">
+                <div class="toggle-knob"></div>
+              </div>
+              <div class="muted small">Du behältst die Kontrolle.</div>
+            </div>
+
+            <div class="note">
+              <span class="note-dot"></span>
+              Erst wenn du freigibst, kann der Admin die Akte an verifizierte Makler übertragen.
+            </div>
+          </div>
+
+          <div class="slide" data-slide="3">
+            <div class="slide-title">4) Messenger & Status</div>
+            <p class="muted">
+              Pro Akte siehst du den Status (vollständig/fehlend) und kannst im Messenger Fragen klären.
+              So entsteht schneller eine maklerfertige Akte.
+            </p>
+
+            <div class="demo">
+              <div class="demo-row">
+                <div class="demo-k">Status</div>
+                <div class="demo-v">12/12 Unterlagen · Score 82%</div>
+              </div>
+              <div class="demo-row">
+                <div class="demo-k">Messenger</div>
+                <div class="demo-v">Admin ↔ Kunde (später Makler)</div>
+              </div>
+            </div>
+
+            <div class="finish">
+              <div class="finish-title">Fertig!</div>
+              <div class="muted small">Ein Klick – und du bist im Portal.</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="btn btn-outline" id="btnBack" type="button">Zurück</button>
+            <div class="controls-right">
+              <button class="btn btn-outline" id="btnSkip" type="button">Überspringen</button>
+              <button class="btn btn-primary" id="btnNext" type="button">Weiter</button>
+              <button class="btn btn-primary is-hidden" id="btnFinish" type="button">Los geht’s</button>
+            </div>
+          </div>
+
+          <div class="status" id="statusBox" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Schritt 1 von 4</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/pages/onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>IMMOFIX – Makler</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/pages/makler.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-row">
+      <a class="brand" href="/landing" aria-label="Zur Landingpage">
+        <span class="brand-badge">I</span>
+        <span class="brand-text">
+          <span class="brand-title">IMMOFIX</span>
+          <span class="brand-sub">Maklerportal</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Makler Navigation">
+        <button class="tab-btn is-active" data-tab="zuweisungen" type="button">Zuweisungen</button>
+        <button class="tab-btn" data-tab="messenger" type="button">Messenger</button>
+        <button class="tab-btn" data-tab="profil" type="button">Profil</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-chip" id="userChip">
+          <span class="user-dot"></span>
+          <span class="user-email" id="userEmail">—</span>
+        </div>
+        <button class="btn btn-outline" id="btnLogout" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- GATE (pending/not verified) -->
+    <section class="gate card" id="gatePending">
+      <div class="gate-title">Makler-Verifizierung steht noch aus</div>
+      <p class="muted">
+        Dein Konto ist als Makler registriert, aber noch nicht verifiziert.
+        Sobald der Admin deinen Nachweis geprüft hat, bekommst du Zugriff auf zugewiesene Akten.
+      </p>
+
+      <div class="gate-info">
+        <div class="kv">
+          <div class="kv-row">
+            <div class="kv-k">Status</div>
+            <div class="kv-v" id="gateStatus">pending</div>
+          </div>
+          <div class="kv-row">
+            <div class="kv-k">E-Mail</div>
+            <div class="kv-v" id="gateEmail">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate-actions">
+        <a class="btn btn-outline" href="/landing">Zur Übersicht</a>
+        <button class="btn btn-primary" id="btnRefresh" type="button">Status neu laden</button>
+      </div>
+
+      <div class="muted small">
+        Tipp: Wenn du gerade verifiziert wurdest, klicke auf “Status neu laden”.
+      </div>
+    </section>
+
+    <!-- APP CONTENT (nur wenn verified) -->
+    <section id="appContent" class="is-hidden">
+      <!-- ZUWEISUNGEN -->
+      <section class="panel is-active" id="tab-zuweisungen">
+        <div class="panel-head">
+          <div>
+            <h1 class="h1">Zugewiesene Immobilienakten</h1>
+            <p class="muted">
+              Hier siehst du Akten, die dir vom Admin zugewiesen wurden (inkl. Freigabe-Status).
+            </p>
+          </div>
+
+          <div class="head-right">
+            <div class="pill">
+              <span class="muted small">Zuweisungen</span>
+              <span class="count" id="leadsCount">0</span>
+            </div>
+            <input class="search" id="leadSearch" placeholder="Suchen: Titel, Adresse…" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="h2">Liste</h2>
+              <p class="muted small">Wähle links eine Akte, um Details zu sehen.</p>
+            </div>
+
+            <div class="list" id="leadList">
+              <div class="empty muted" id="leadListEmpty">Noch keine Zuweisungen.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="h2">Akte-Details</h2>
+              <p class="muted small">Exposé-Editor kommt als nächster Schritt (Blueprint).</p>
+            </div>
+
+            <div class="detail" id="leadDetailEmpty">
+              <div class="muted">Bitte links eine Akte auswählen.</div>
+            </div>
+
+            <div class="detail is-hidden" id="leadDetail">
+              <div class="kv">
+                <div class="kv-row">
+                  <div class="kv-k">Lead-ID</div>
+                  <div class="kv-v mono" id="dLeadId">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-k">Titel</div>
+                  <div class="kv-v" id="dTitle">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-k">Adresse</div>
+                  <div class="kv-v" id="dAddress">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-k">Freigabe</div>
+                  <div class="kv-v" id="dShared">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-k">Objektart</div>
+                  <div class="kv-v" id="dType">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-k">Fläche</div>
+                  <div class="kv-v" id="dSize">—</div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-primary" id="btnCreateExpose" type="button">
+                  Exposé erstellen (Blueprint)
+                </button>
+                <button class="btn btn-outline" id="btnOpenMessages" type="button">
+                  Messenger öffnen
+                </button>
+              </div>
+
+              <div class="status" id="statusBox" aria-live="polite">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Bereit.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MESSENGER -->
+      <section class="panel" id="tab-messenger">
+        <div class="panel-head">
+          <div>
+            <h1 class="h1">Messenger</h1>
+            <p class="muted">
+              Messaging pro Lead kommt gleich danach – aktuell Placeholder.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="h2">Nachrichten (MVP-Placeholder)</h2>
+            <p class="muted small">
+              Später: <code>/leads/{leadId}/messages</code> inkl. Admin ↔ Makler ↔ Kunde.
+            </p>
+          </div>
+
+          <div class="muted">
+            Nächster Schritt: Thread-Liste links, Chat rechts, Senden + Read-Status.
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFIL -->
+      <section class="panel" id="tab-profil">
+        <div class="panel-head">
+          <div>
+            <h1 class="h1">Profil</h1>
+            <p class="muted">Dein Makler-Account & Status.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="h2">Account</h2>
+            </div>
+            <div class="kv">
+              <div class="kv-row">
+                <div class="kv-k">E-Mail</div>
+                <div class="kv-v" id="profileEmail">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Rolle</div>
+                <div class="kv-v" id="profileRole">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">BrokerStatus</div>
+                <div class="kv-v" id="profileBrokerStatus">—</div>
+              </div>
+              <div class="kv-row">
+                <div class="kv-k">Onboarding</div>
+                <div class="kv-v" id="profileOnboarded">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="h2">Was als nächstes kommt</h2>
+              <p class="muted small">Exposé-Blueprint + Logo/Branding.</p>
+            </div>
+            <ul class="bullets">
+              <li>Blueprint-Auswahl (Designs) + Editor (Texte, Bilder, Logos)</li>
+              <li>PDF Export / Download</li>
+              <li>Dokumenten-Mapping (Energieausweis, Grundriss, Fotos)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/pages/makler.js"></script>
+</body>
+</html>
